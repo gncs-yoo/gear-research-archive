@@ -1382,5 +1382,71 @@
       "data": "<table style=\"border-collapse:collapse; font-size:12px; color:#cbd5e1; margin-top:8px; width:100%;\"><tr><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">실측 / 해석 항목</th><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">SSPG (7.2:1) vs CPG (14:1) 실측 결과</th></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">기어비별 최적 토폴로지</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">4~7.2:1 <strong>SSPG</strong> · 7.2~15:1 <strong>CPG</strong> · 15~32:1 DSPG/WPG · >32:1 <strong>WPG</strong> 유일</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">기계 효율 (이론 vs 실측)</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">SSPG <strong>60~80%</strong> (이론 96%) · CPG <strong>~60%</strong> (이론 93.8%, 3D프린팅 치형 오차·마찰 영향)</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">무부하 백래시 (듀얼 엔코더)</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">SSPG <strong>0.59° (0.010 rad)</strong> vs CPG <strong>2.6° (0.046 rad)</strong></td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">전달 강성 (±20 N·m)</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">SSPG 평균 <strong>242.7 N·m/rad</strong> (238.4/247.0) vs CPG <strong>201.6 N·m/rad</strong> (211.0/192.2)</td></tr></table>",
       "implications": "휴머노이드 관절 감속기 초기 토폴로지 선정 시 기어비 구간별 경계(7.2:1, 15:1, 32:1)와 더불어, CPG가 2단 소형 유성기어 직경 축소로 인해 물림률이 낮아지며 백래시(2.6°)와 강성 저하(201.6 N·m/rad)를 겪는다는 실측 근거를 제공함. 양산 금속 치차 전환 시에도 2단 유성기어의 물림률·백래시 보강(예: BiPathCPG 등) 필요성을 뒷받침함."
     }
+  },
+  {
+    "id": 64,
+    "date": "2026-11-30",
+    "batch": "2026-11-30 (22호 브리핑)",
+    "categories": [
+      "구동계구조·그리퍼",
+      "텐던탄성·자세보상"
+    ],
+    "title_en": "H-PAC Hand: Control-Oriented Modeling and Tendon-Elasticity Compensation for an Underactuated Robotic Hand",
+    "title_ko": "부족구동 텐던 핸드의 복원 스프링 하중 기인 텐던 탄성 연신 오차를 보상하는 H-PAC 핸드(6액추에이터·15-DoF)",
+    "journal": "arXiv:2608.16712 [cs.RO] (2026-08-17 공개)",
+    "authors": "Teng Yan, Jiongxu Chen, Teng Wang, Yue Yu, Qixiang Hua, Yongru Chen, Bingzhuo Zhong* (HKUST 광저우), Zihang Wang (동남대학교)",
+    "link": "https://arxiv.org/abs/2608.16712",
+    "doi": "10.48550/arXiv.2608.16712",
+    "summary": "복원 스프링을 사용하는 부족구동 텐던 구동 핸드에서 굴곡 시 스프링 반력이 커지며 텐던 탄성 연신이 누적돼 원위 관절 자세 오차(최대 ~2.0°)가 발생하는 한계를 해결하기 위해, 6개 서보·15-DoF(장지 4개 8자형 텐던 MCP/PIP/DIP 커플링, 엄지 IP/MP 텐던 + CMC 직결 외전) 구조의 H-PAC 핸드와 희소 해석적 구동-관절 매핑 및 역학 기반 텐던 탄성 보상 모델을 제안함. 제어 루프 내 외부 관절각·힘 센서 없이 호스트(자세 매핑·보상)-ESP32(6서보 동기 실행) 계층 구조만으로 단조 서보 스윕 시험에서 검지 DIP 평균절대오차(MAE)를 1.15°→0.18°로 저감하고 평가 대상 9개 관절 모두 MAE 0.23° 미만을 달성함.",
+    "details": {
+      "background": "액추에이터 수를 줄인 부족구동 텐던 핸드는 컴팩트하고 수동 순응성이 뛰어나나, 수동 복원 스프링을 쓰는 경우 굴곡 각도가 커질수록 텐던 장력이 증가해 텐던 탄성 연신(elongation)이 액추에이터 변위를 잠식함. 이로 인해 기하학적 예측과 실제 관절각 사이에 최대 2° 수준의 편차가 원위부(PIP·DIP)에 누적되며, 이를 보정하려 관절 엔코더·장력 센서를 넣으면 배선·단가·부피가 급증함.",
+      "method": "4개 장지(MCP·PIP·DIP 8자형 텐던 커플링)와 2구동 엄지(IP/MP 커플링 + CMC 내/외전 직결)로 6서보·15-DoF H-PAC 핸드를 설계하고, 텐던 라우팅 기하로부터 블록-희소(block-sparse) 비선형 액추에이터-관절 매핑 H(u)u를 도출함. 이어 복원 스프링 하중과 텐던 강성으로부터 탄성 변형 편향항 b(q)를 역학적으로 정식화한 q_comp = H(u)u − b(q) 피드포워드 보상을 호스트-ESP32 계층으로 구현해, 작업별 재튜닝 및 외부 센서 없이 13종 정적 자세와 16종 파지(도구·핀치·파워 파지)를 검증함.",
+      "data": "<table style=\"border-collapse:collapse; font-size:12px; color:#cbd5e1; margin-top:8px; width:100%;\"><tr><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">평가 항목</th><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">정량 실측 결과 (외부 관절·힘 센서 미사용)</th></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">기구 사양</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\"><strong>6액추에이터 · 15-DoF</strong> (장지 4개 8자형 텐던 + 엄지 2축, ESP32 동기 서보 제어)</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">검지 DIP 각도 예측 오차</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">보상 전 MAE <strong>1.15°</strong> → 탄성 보상 후 MAE <strong>0.18°</strong> (최대 잔차 ~2.0° 억제)</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">전체 평가 관절 (9개)</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">엄지 IP 및 4지 PIP·DIP 전 관절 <strong>MAE &lt; 0.23°</strong> (서브-도 단위 재현성)</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">자세·파지 실증</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">단일 제어 파이프라인으로 13종 정적 제스처 · 16종 파지(가위·드라이버·핀치 등) 수행</td></tr></table>",
+      "implications": "양산형 휴머노이드 핸드에서 손가락 관절마다 자기 엔코더나 텐던 장력 센서를 심지 않고도, 복원 스프링-텐던 탄성 강성 모델링만으로 0.2° 수준의 오픈루프 자세 재현성을 확보할 수 있음을 보여준 실용 사례(단, 역방향 히스테리시스와 동적 추종 평가는 후속 과제로 남아 있음)."
+    }
+  },
+  {
+    "id": 65,
+    "date": "2026-11-30",
+    "batch": "2026-11-30 (22호 브리핑)",
+    "categories": [
+      "정밀감속기·제어해석",
+      "하모닉드라이브·Pi-SEA"
+    ],
+    "title_en": "A Second Torque Port for Series Elastic Actuators: Parallel-Integrated Design and Time-Scale Torque Allocation",
+    "title_ko": "100:1 하모닉 SEA의 진폭 한계와 기구 마찰을 극복하는 동축 직결 마이크로 모터 병렬 통합(Pi-SEA)",
+    "journal": "arXiv:2609.30873 [cs.RO] (2026-09-25 공개)",
+    "authors": "Donghao Jia, Xiubo Xia, Junhang Liu, Zeyu Zhu, Xiaoyu Geng, Jian Sun* (베이항대학교 기계공학·자동화대학)",
+    "link": "https://arxiv.org/abs/2609.30873",
+    "doi": "10.48550/arXiv.2609.30873",
+    "summary": "고감속 직렬탄성액추에이터(SEA)는 감속기 반사 관성(100:1 시 N² 배 증폭)을 스프링에 실어 흔들어야 하므로 고주파 진폭 상한이 ω⁻²로 붕괴하고, 감속기 정지 마찰(9.03 N·m) 이하의 미세 토크 지령이 전달되지 않는 이중 한계를 가짐. 이를 해결하기 위해 100:1 하모닉 드라이브(정격 52·피크 170 N·m, 반사관성 1.47 kg·m², 스프링 750 N·m/rad) 매크로 채널과 동축 부하단에 무감속 프레임리스 마이크로 모터(MOSRAC U9424DJA01, 정격 2.10·피크 6.30 N·m)를 병렬 배치하고, 필터 크로스오버 대신 특이섭동 시간척도 분리(ε=0.024 < ε*=0.093) 및 리키 미드레인징(leaky mid-ranging)으로 전달토크 기반 할당을 구현한 Pi-SEA를 제안함. 토크 센서 없이 스프링 변위+마이크로 전류만으로 토크를 계측하며, 소진폭 0.5 N·m 대역을 1.22→17.5~20 Hz로 10배 이상 확장하고 영토크(τ_d=0) 외력 순응 잔류 임피던스를 10.4배(0.456~0.617→0.046~0.059 N·m rms) 저감함.",
+    "details": {
+      "background": "로봇 관절용 100:1 하모닉 드라이브 기반 SEA는 충돌 완충과 스프링 변위 기반 토크 추정이 가능하나, 매크로 모터가 반사 관성(1.47 kg·m²)을 스프링(750 N·m/rad)으로 가속해야 해 20 Hz에서 100 N·m 제한 시 실제 전달 토크가 3.21 N·m까지 추락하며, 9.03 N·m 마찰 데드밴드 아래 미세 토크는 아예 부하에 닿지 않음. 기존 매크로-미니 기구는 별도 감속기·케이블·토크센서를 써서 제어 대역과 해석적 사이징 법칙이 부재했음.",
+      "method": "매크로 채널(100:1 하모닉 + 750 N·m/rad 스프링)의 고정자-링크 사이에 감속기 없는 직결 프레임리스 마이크로 모터(MOSRAC U9424DJA01, k_t=0.127 N·m/A)를 동축 병렬 통합(Pi-SEA)하고, 스프링 변위(F_s)와 마이크로 전류(τ_μ)의 합으로 토크 센서 없이 실제 전달 토크를 계측함. 필터로 지령을 쪼개는 대신 전달 토크 오차에 대해 마이크로 루프를 고속 부시스템(τ_μ ≥ A − K_s·τ_m^max/(J_m·ω²) 폐형식 사이징)으로, 리키 미드레인징 적분기가 정상상태 부하를 스프링 채널로 50.9 ms 만에 넘기도록 설계하고 구속·자유바·중력링크 시험기에서 검증함.",
+      "data": "<table style=\"border-collapse:collapse; font-size:12px; color:#cbd5e1; margin-top:8px; width:100%;\"><tr><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">시험 조건 / 지표</th><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">매크로 단독(SEA) vs 병렬 통합(Pi-SEA)</th></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">추종 대역폭 (0.5 N·m / 2 N·m)</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">0.5 N·m: 1.22 Hz → <strong>17.5~20 Hz</strong> · 2 N·m: 3.66 → <strong>14.2 Hz</strong> (10 Hz 위상 −53.4°→−4.81°)</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">자유 바(J_l=0.071 kg·m²) 전달률</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">2 N·m 처프 추종: 매크로 단독 0.261 → Pi-SEA <strong>0.943</strong> (3–10 Hz)</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">영토크(τ_d=0) 잔류 저항</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">저속 수동 밀기 시 0.456~0.617 → <strong>0.046~0.059 N·m rms</strong> (<strong>10.4배</strong> 저감)</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">중력 링크 토크 오차 저감</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">1 N·m 정현(0.3 Hz) <strong>7.92배</strong> · ±5 N·m 삼각파(0.25 Hz) <strong>12.0배</strong> · 12 N·m(4 Hz) <strong>3.18배</strong></td></tr></table>",
+      "implications": "휴머노이드 고부하 관절(어깨·고관절·허리)에 100:1 고감속 하모닉/사이클로이드 감속기를 유지하면서도 정밀 역구동성과 고주파 힘 제어를 확보해야 할 때, 고가 토크센서 대신 동축 무프레임 직결 마이크로 모터 + 폐형식 사이징 규칙이 대안이 될 수 있음을 실증함(단, 2채널 구동에 따른 열 예산 관리는 필수)."
+    }
+  },
+  {
+    "id": 66,
+    "date": "2026-11-30",
+    "batch": "2026-11-30 (22호 브리핑)",
+    "categories": [
+      "구동계구조·다리관절",
+      "모터·유성감속기통합최적화"
+    ],
+    "title_en": "Task-Oriented Co-Design and Optimization of Geared Actuators for Robotic Applications",
+    "title_ko": "유성감속기·모터 전자기·작업 동역학을 연계한 태스크 지향 통합 최적화(Co-Design) 및 실기 점핑 검증",
+    "journal": "arXiv:2609.22795 [cs.RO] (2026-09-19 공개)",
+    "authors": "Xuanyu Huang, Jianqiang Dong, Hang Zhao* (홍콩과기대학교 광저우)",
+    "link": "https://arxiv.org/abs/2609.22795",
+    "doi": "10.48550/arXiv.2609.22795",
+    "summary": "보행·점프·계단 등 로봇 작업별 토크-속도 요구 영역이 다름에도 기존 액추에이터는 단품 토크밀도만 최적화돼 실제 작업 성능으로 이어지지 않는 문제를 해결하기 위해, 모터 전자기 대리모델, 유성감속기 기하·강도(ISO 6336-3), 질량·관성 및 2자유도 점핑 레그 Bézier 토크 제어 정책을 계층적 혼합변수 NSGA-II로 동시 최적화함. 도출된 18슬롯/20극 모터 + 32.63:1 동축 유성감속기 시제품(실측 0.729 kg, 정격 26 N·m)은 실측 질량 기준 토크밀도 35.7 N·m/kg으로 상용 DM8009(0.896 kg, 9:1, 20 N·m, 22.3 N·m/kg) 대비 토크밀도 약 60% 향상·질량 18.6% 경량화를 달성했고, 5.5 kg 점핑 리그에서 1배 정격 +18.4%(0.490→0.580 m)·2배 정격 +12.0%(0.750→0.840 m) 도약 높이 향상을 실증함.",
+    "details": {
+      "background": "휴머노이드(Unitree G1 MuJoCo 분석 기준 무릎·고관절 피크 103 N·m·16 rad/s)에서 빠른 보행, 점프, 계단 오르기는 전혀 다른 토크-속도 포락선을 점유함. 그러나 기존 액추에이터 설계는 모터와 유성감속기를 분리해 단품 출력밀도만 극대화하거나 고정 스케일링 법칙에 의존해, 실제 장착 시 최고속도 여유가 남아돌고 필요 토크는 부족한 미스매치가 발생함.",
+      "method": "모터 전자기 FEM 대리모델, 유성감속기 제원(잇수·모듈·치폭·기어비 및 ISO 6336-3 굽힘강도), 반사관성·질량, 그리고 후보별 고관절/무릎 Bézier 토크 제어 궤적을 결합한 계층적 혼합변수 NSGA-II(개체 48×30세대=1,488회 평가/케이스)를 구축함. 18S/20P·기어비 32.63:1(최대 250 rpm) 최적안을 동축 일체형으로 제작해 단품 다이나모 벤치(K_t, K_e, 무부하 속도 ω_0)로 제작 편차를 측정하고, 48 V DC·5.5 kg 수직 가이드 2자유도 점핑 레그에서 상용 DM8009와 정규화 토크(0.75×~2.0×) 비교 시험을 수행함.",
+      "data": "<table style=\"border-collapse:collapse; font-size:12px; color:#cbd5e1; margin-top:8px; width:100%;\"><tr><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">비교 항목</th><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">상용 DM8009 vs 최적화 시제품 (실측)</th></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">질량 / 감속비 / 정격토크</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">0.896 kg·9:1·20 N·m vs <strong>0.729 kg (−18.6%) · 32.63:1 · 26 N·m (피크 52 N·m)</strong></td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">정격 토크밀도</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">22.3 N·m/kg vs <strong>35.7 N·m/kg</strong> (실측 질량 기준 <strong>약 +60%</strong>, 예측 37.4)</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">단품 모터 제작 편차</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">실측 K_t 0.04453 (−6.8%), K_e 0.06391 (+13.8%), ω_0 790 rad/s (−12.1%)</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">2-DoF 점프 높이 (5.5 kg)</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">1×: 0.490→<strong>0.580 m (+18.4%)</strong> · 2×: 0.750→<strong>0.840 m (+12.0%)</strong> (예측오차 16.6% 중 11.3%p가 실측 모터·질량 편차 기인)</td></tr></table>",
+      "implications": "로봇 관절 액추에이터 개발 시 상용 감속기/모터 조합의 최고속도 여유(320 rpm)를 작업 요구치(250 rpm)에 맞춰 감속비(32.63:1)와 전자기 설계를 동시 재조정하면 질량을 18.6% 줄이면서 실작업 성능을 12~18% 끌어올릴 수 있음. 특히 설계 단계 예측과 실기 점프 높이 차이(16.6%)의 2/3 이상(11.3%p)이 권선 K_t·K_e 및 실측 질량 편차에서 비롯됐으므로 양산 공차 피드백 루프가 필수적임."
+    }
   }
 ]
