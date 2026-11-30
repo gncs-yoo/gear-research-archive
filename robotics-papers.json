@@ -1459,7 +1459,7 @@
     ],
     "title_en": "Ruka-v2: Tendon Driven Open-Source Dexterous Hand with Wrist and Abduction for Robot Learning",
     "title_ko": "비결합 2자유도 병렬 손목과 내외전 관절을 통합한 오픈소스 텐던 구동 덱스터러스 핸드(Ruka-v2)",
-    "journal": "arXiv:2603.26660 [cs.RO] (2026-03-27 공개)",
+    "journal": "arXiv:2603.26660 [cs.RO] (2026-03-27 공개, v2 2026-03-30 개정)",
     "authors": "Xinqi (Lucas) Liu*, Ruoxi Hu* (공동 제1저자), Alejandro Ojeda Olarte, Zhuoran Chen, Kenny Ma, Charles Cheng Ji, Lerrel Pinto, Raunaq Bhirangi, Irmak Guzey (뉴욕대학교 · 뉴욕대 상하이)",
     "link": "https://arxiv.org/abs/2603.26660",
     "doi": "10.48550/arXiv.2603.26660",
