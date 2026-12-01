@@ -1514,5 +1514,71 @@
       "data": "<table style=\"border-collapse:collapse; font-size:12px; color:#cbd5e1; margin-top:8px; width:100%;\"><tr><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">성능 지표</th><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">제어 전(Baseline) vs CF-ILC 적용</th></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">DTE AC RMS (기준)</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">19.39 μm → <strong>17.16 μm (−11.52%)</strong> · 최대 보상력 ~0.70 kN</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">치합력 AC RMS (기준)</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">1.433 kN → <strong>1.077 kN (−24.85%)</strong></td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">접촉 손실 · 재충돌</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">접촉 손실률 <strong>3.35% → 0.55%</strong> · 재충돌 횟수 <strong>29회 → 5회</strong> (래틀 충격 급감)</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">100쌍 섭동 로버스트성</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\"><strong>94/100건</strong> 동시 개선 (중앙값 DTE −10.71% · 치합력 −26.51%) · 위험 후보 <strong>194건 차단</strong></td></tr></table>",
       "implications": "로봇 관절의 반복적인 가감속·정지 사이클에서 백래시 통과 시 발생하는 치면 이탈과 재충돌 래틀(Rattle) 소음을 줄이려면, 평균 속도 제어 루프와 별개로 각도-위상 동기화된 국부 토크 보상 채널을 두고 '치면 이탈/충격 지표' 기반의 안전 롤백 게이트를 두는 것이 효과적임. 수치 모델 기반 연구이므로 실기 적용 전 등가 작용선 힘의 모터 전류 매핑 및 구동기 대역폭/지연 반영이 후속 과제로 남음."
     }
+  },
+  {
+    "id": 70,
+    "date": "2026-12-02",
+    "batch": "2026-12-02 (24호 브리핑)",
+    "categories": [
+      "구동계구조·정밀감속기",
+      "이분하중공유·복합유성감속기"
+    ],
+    "title_en": "BiPathCPG: A Novel Load-Sharing Design Architecture for Compound Planetary Gearboxes",
+    "title_ko": "유휴 2단 선기어·하중공유 유성기어를 내장한 이분 복합 유성감속기(BiPathCPG) 아키텍처 및 강성·백래시 실측",
+    "journal": "arXiv:2611.24142 [cs.RO] (2026-11-18 공개)",
+    "authors": "Deepak Kapa, Aman Singh, Saketh Vegesna, Suryank Joshi, Mayank Goswami, Shishir Kolathaya (IISc 벵갈루루 사이버물리시스템학과 · IIT 루어키 물리학과)",
+    "link": "https://arxiv.org/abs/2611.24142",
+    "doi": "10.48550/arXiv.2611.24142",
+    "summary": "보행·휴머노이드 로봇용 QDD 액추에이터에서 기존 복합 유성감속기(CPG)의 2단 소형 유성·링기어 폭 증가와 낮은 비틀림 강성을 해결하기 위해, 2단 내부 유휴 공간에 유휴 선기어(iS2)와 하중공유 유휴 유성기어(iP2)를 배치한 BiPathCPG 아키텍처를 제안함. MAD M6C12 모터 기반 14:1 시제품 비교 시험에서 기존 CPG 대비 비틀림 강성 1.70배(822→1,394 N·m/rad), 백래시 32% 저감(0.311°→0.213°), 축방향 길이 6.4 mm 단축(85.3→78.9 mm) 및 질량 25 g 경량화(820→795 g)를 동시 달성하며 동등한 스톨 피크 토크(36.49 N·m)를 입증함.",
+    "details": {
+      "background": "단단 유성감속기(SSPG)는 감속비·토크밀도에 한계가 있고 사이클로이드 감속기는 토크 리플이 크며, 기존 복합 유성감속기(CPG)는 2단 유성기어 치면 하중이 1단 대비 r_p1/r_p2배로 증폭되어 2단 치폭·축장·질량이 커지고 비틀림 강성이 떨어지는 구조적 한계가 있음.",
+      "method": "2단 유성기어 내측의 미활용 공간에 자유 회전하는 유휴 선기어(iS2, 51치)와 3개의 유휴 2단 유성기어(iP2)를 추가해 2단 치합 하중을 분산시키는 BiPathCPG를 설계하고, 수정 루이스 굽힘강도(FOS=2)와 기하 간섭 제약(δ_clr=1 mm)을 반영한 Python 최적화 프레임워크를 구축함. MAD M6C12 150KV 모터(피크 2.64 N·m)와 14:1 감속비(모듈 0.6 mm, 18/66/33/117/51치)의 100% 인필 PLA 시제품을 제작해 다이나모 효율, ±2/±20 N·m 백래시·강성, 30 cm 암 스톨 토크, 역구동 토크 및 28 N·m 피크 내구 시험을 기존 CPG와 직접 비교함.",
+      "data": "<table style=\"border-collapse:collapse; font-size:12px; color:#cbd5e1; margin-top:8px; width:100%;\"><tr><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">평가 항목 (14:1, MAD M6C12)</th><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">기존 CPG vs BiPathCPG 실측 비교</th></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">비틀림 강성 (±20 N·m)</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">822±10 → <strong>1,394±167 N·m/rad (1.70배 향상)</strong> · 유휴 선기어의 내측 반경 지지 효과</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">백래시 · 스톨 피크 토크</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">백래시 0.311±0.004° → <strong>0.213±0.014° (−32%)</strong> · 피크 토크 36.22 vs <strong>36.49 N·m</strong></td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">질량 · 축방향 치수</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">820 g → <strong>795 g (−25 g)</strong> · 104.7×85.3 mm → <strong>104.7×78.9 mm (−6.4 mm, 감속기 42.3 mm)</strong></td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">기계 효율 · 역구동 · 내구</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">효율 90.6% vs <strong>87.3%</strong> · 역구동 0.52 vs <strong>0.59 N·m</strong> · 28 N·m 내구 37분 vs <strong>45분</strong>(1단 선기어 파손)</td></tr></table>",
+      "implications": "유성 캐리어 내부 유휴 공간에 아이들러 선·유성기어를 추가하는 것만으로 2단 치폭 축소와 함께 2단 유성기어의 반경방향 내측 처짐을 구속해 강성을 1.7배 끌어올릴 수 있음을 실증함. 다만 추가 치합으로 효율이 약 3.3%p 낮아지고 조립 복잡도가 올라가며, 최종 파손 병목은 1단 선기어에 집중되므로 금속 양산 설계 시 1단 선기어 재질·열처리 강화와 유휴 기어 베어링 손실 관리가 핵심임."
+    }
+  },
+  {
+    "id": 71,
+    "date": "2026-12-02",
+    "batch": "2026-12-02 (24호 브리핑)",
+    "categories": [
+      "구동계구조·휴머노이드상지",
+      "3K유성감속기·가변비팔꿈치"
+    ],
+    "title_en": "RAIPAL: A Powerful and Agile Humanoid Arm for Human Tasks",
+    "title_ko": "인체 상지 작업 한계 기반 22:1 3K 복합 유성감속기·가변 감속비 교차 4절 팔꿈치 적용 7-DoF 휴머노이드 암(RAIPAL)",
+    "journal": "arXiv:2611.04334 [cs.RO] (2026-11-03 공개, 2026-08-27 게재 확정)",
+    "authors": "Donggeon Kim, Hyungho Chris Choi, Donghyuk Choi (공동 제1저자), Jeongsoo Park, Choongin Lee, Chan Park, Jemin Hwangbo* (KAIST RAILAB)",
+    "link": "https://arxiv.org/abs/2611.04334",
+    "doi": "10.48550/arXiv.2611.04334",
+    "summary": "고하중 조작과 고속 스냅 동작을 동시에 달성하기 위해 인체 상지의 힘·속도·내구 측정치를 설계 목표로 삼아, 상완 4축에 22:1 3K(Wolfrom) 복합 유성 액추에이터(정격 56·피크 180 N·m), 전완 3축에 7.33:1 단단 유성 액추에이터(89.7 rad/s), 팔꿈치에 자세 의존 가변 감속비(0.531~0.875) 교차 4절 기구를 통합한 8.9 kg 7-DoF 휴머노이드 암 RAIPAL을 개발함. 단팔 피크 가반하중 20.0 kg(자중 2.25배), 말단 최고속도 20.6 m/s, 5 kg 양팔 25분 연속 동작 및 전 축 인체 Rohmert 내구 한계를 상회하는 열 안전영역(SOA)을 실증함.",
+    "details": {
+      "background": "기존 휴머노이드 상지는 작업공간 전역에 균일한 가반하중을 강제하고 고감속비 정밀감속기(저속·고반사관성) 또는 저감속 QDD(대구경 모터·저토크밀도) 중 하나에 치우쳐, '고하중·저속'과 '저하중·초고속'으로 양극화되는 문제가 있음.",
+      "method": "상완(어깨 3축+팔꿈치)에는 두 링기어와 복합 유성기어를 결합한 22:1 3K(Wolfrom) 감속기(1.50 kg, Ø100×83 mm)를, 손목 3축에는 저관성 7.33:1 단단 유성 감속기(0.36 kg, Ø77×60 mm)를 배치하고, 팔꿈치에 각도에 따라 유효 감속비 r_eff가 신전 0.531에서 굴곡 0.875로 변하는 교차 4절 링크를 적용해 근위 질량 집중(어깨 실효 관성 15% 저감)을 구현함. 관성 휠로 길들이기 과정의 백래시-정지마찰 상관관계를 계측하고, 2축 다이나모 양방향 효율 시험 및 전 축 열모델(T_max=80°C) 동정으로 인체 Rohmert 내구 곡선과 비교함.",
+      "data": "<table style=\"border-collapse:collapse; font-size:12px; color:#cbd5e1; margin-top:8px; width:100%;\"><tr><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">주요 사양 및 실험 지표</th><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">RAIPAL 실측 결과</th></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">상완(22:1 3K) · 전완(7.33:1)</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">상완 정격 <strong>56 N·m</strong>(30분)·피크 <strong>180 N·m</strong>(26 s)·1.50 kg / 전완 <strong>3.88·12.61 N·m</strong>·<strong>89.7 rad/s</strong>·0.36 kg</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">양방향 효율 · 백래시-마찰</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">3K 정방향 효율 <strong>88~93%(평균 ~90%)</strong>·역방향 <strong>~84%</strong> · 길들이기 시 백래시↑↔정지마찰↓ 확인</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">열 SOA · 연속 동작</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">상완 R=1.09~1.58 K/W(연속 <strong>47.1~64.5 N·m</strong>) · 5 kg/팔 <strong>25분 연속</strong> · 8.9 kg 암 피크 <strong>20 kg</strong>·<strong>20.6 m/s</strong></td></tr></table>",
+      "implications": "22:1 3K 복합 유성감속기가 88~93% 정방향·~84% 역방향 효율로 실용적 역구동성을 유지하면서 180 N·m 피크 토크를 구현하고, 팔꿈치 교차 4절 기구로 신전 시 고속·굴곡 시 고토크를 분담할 수 있음을 보여줌. 특히 길들이기 중 백래시 증가와 함께 정지마찰이 감소한 실험 결과는 예압 기어 치면의 탄성 변형이 정지마찰의 주원인임을 시사하므로 3K 감속기 양산 공차·예압 관리 기준으로 활용 가능함."
+    }
+  },
+  {
+    "id": 72,
+    "date": "2026-12-02",
+    "batch": "2026-12-02 (24호 브리핑)",
+    "categories": [
+      "해석·계측시험평가",
+      "감속기강성·백래시·토크대역폭"
+    ],
+    "title_en": "Experimentally Validated Model-Based Design of a Haptic Helicopter Electro-Mechanical Actuator",
+    "title_ko": "감속기 비틀림 강성·백래시·모터 전기 동특성을 통합한 전자기식 액추에이터 모델 기반 설계(MBD) 및 처프 벤치 정량 검증",
+    "journal": "Actuators, Vol. 15, No. 12, 636 (2026-12-01 게재)",
+    "authors": "Enrico Galvagno, Manuela Battipede*, Luca Pili, Diego Orio (토리노공과대학교 기계항공공학과 · Mecaer Aviation Group)",
+    "link": "https://doi.org/10.3390/act15120636",
+    "doi": "10.3390/act15120636",
+    "summary": "안전-핵심 전자기식 액추에이터(EMA)에서 감속기 비틀림 강성, 기어 백래시 데드존·충돌 반발, 모터 전기 시정수 및 센서 동특성이 출력 토크 대역폭과 비선형 고조파에 미치는 영향을 시제품 제작 전 예측하기 위해 Simulink/Simscape 집중정수 다물리 모델과 구속 출력축 PWM 사인파 처프 벤치 시험을 수행함. 0.2~20 Hz 구간에서 −3 dB 대역폭 편차 0.41 Hz·진폭 RMSE 0.80 dB·고차 고조파 스펙트로그램까지 정합을 검증했으며, 1단 감속기 비틀림 강성이 대역폭을 지배(0.1× 시 16.1%, 10× 시 258%)하고 무바이어스 백래시가 고주파 치면 충돌·동력 상실을 유발함을 정량화함.",
+    "details": {
+      "background": "로보틱스·항공용 햅틱 전자기식 액추에이터는 경량·고대역폭 토크 응답이 필수이나, 다단 감속기의 비틀림 탄성과 백래시, 모터 전기 동특성이 결합돼 시제품 제작 후 대역폭 미달이나 치면 충격 진동이 뒤늦게 발견되는 경우가 많음.",
+      "method": "BLDC 모터(무부하 전류 기반 점성감쇠 포함) + 2단 직렬 감속기(기성 3단 Reducer 1 + 자체 설계 2단 Reducer 2, 단별 관성·비틀림 강성·백래시 데드존·베어링 마찰 반영) + 비틀림 예압 무백래시 기어 기반 간접 각도 계측계를 Simscape로 모델링함. 출력축 강성 구속(Locked-shaft) 벤치에서 10% 진폭·10% 바이어스 PWM 사인파 처프(0.2~20 Hz, 1 kHz SCI 동기 수집)를 가하고 H1 추정기(10 s Hamming 창, 90% 중첩)로 주파수 응답 및 시간-주파수 스펙트로그램을 대조한 뒤 기계·전기 파라미터 민감도를 해석함.",
+      "data": "<table style=\"border-collapse:collapse; font-size:12px; color:#cbd5e1; margin-top:8px; width:100%;\"><tr><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">검증 및 민감도 지표</th><th style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#93c5fd; font-weight:700; background-color:#0f172a;\">처프 벤치 검증 및 파라미터 민감도 결과</th></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">모델-실험 정합성 (0.2~20 Hz)</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">저주파 게인 오차 <strong>0.66 dB</strong> · −3 dB 대역폭 편차 <strong>0.41 Hz</strong> · 진폭 RMSE <strong>0.80 dB</strong> · 위상 RMSE <strong>6.84°</strong></td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">Reducer 1 강성 민감도</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">강성 <strong>0.1배</strong> 시 대역폭 <strong>16.1%</strong>로 급락 · <strong>10배</strong> 시 <strong>258%</strong> 상승 (토크미터·출력축 강성도 지배적)</td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">감속비 · 백래시 영향</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">감속비 축소 시 대역폭 <strong>6.6→28 Hz</strong>(게인 7~8→2 dB) · 무바이어스 백래시 시 고주파 <strong>반복 치면충돌·토크 0 드롭</strong></td></tr><tr><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">모터 전기 파라미터 민감도</td><td style=\"border:1px solid #334155; padding:5px 8px; text-align:left; color:#cbd5e1;\">권선저항 +100%→대역폭 <strong>+100%</strong> · 토크상수 −50%→<strong>+407%</strong>(정적 게인 감소 트레이드오프)</td></tr></table>",
+      "implications": "휴머노이드 힘·임피던스 제어용 관절 액추에이터의 토크 대역폭은 모터 단독 스펙이 아니라 감속기·토크센서·출력축을 포함한 전체 하중 경로의 비틀림 강성과 백래시에 의해 결정됨을 정량적으로 보여줌. 특히 양방향 토크 교차 시 백래시 구간에서 고주파 치면 재충돌과 고조파 왜곡이 급증하므로, 구속 출력축 처프 시험과 시간-주파수 스펙트로그램 대조를 단품 평가 표준 절차로 도입하는 것이 유효함(실제 관성·점성 부하 및 폐루프 제어 검증은 후속 과제)."
+    }
   }
 ]
