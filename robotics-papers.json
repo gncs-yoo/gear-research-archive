@@ -1658,7 +1658,7 @@
     "title_en": "State-Dependent Effects of Leg Linkage Mechanisms on Joint-Space Dynamics in Humanoid Robots",
     "title_ko": "휴머노이드 다리 링크 기구가 관절 공간 동역학에 미치는 상태 의존적 영향",
     "journal": "arXiv:2612.03166 [cs.RO] (2026-12-02 공개)",
-    "authors": "Kenya Mori*, Shoichi Matsuda, Taiki Ishigaki, Marwan Hamze, Eiichi Yoshida (도쿄이과대학교) · Mehdi Benallegue (CNRS-AIST JRL) · Soh Yukizaki (가와사키중공업)",
+    "authors": "Kenya Mori*, Shoichi Matsuda, Taiki Ishigaki, Mehdi Benallegue, Marwan Hamze, Soh Yukizaki, Eiichi Yoshida (도쿄이과대학교 의료로봇공학설계학과 · CNRS-AIST 공동로봇연구실(JRL) · 가와사키중공업)",
     "link": "https://arxiv.org/abs/2612.03166",
     "doi": "10.48550/arXiv.2612.03166",
     "summary": "가와사키중공업 85 kg·32-DoF 휴머노이드 RHP7의 고관절·발목 폐루프 링크 및 무릎 교차 링크에 상태 의존 야코비안을 명시 반영한 관절 공간 동역학 모델(M3)을 도출해, 고여기 스쿼트 시 반사관성·속도의존 토크 RMS가 저여기 대비 4.66~6.12배 증가하고 딥 스쿼트 실기 검증에서 직렬근사(M1, 0.034 rad) 대비 RMSE를 0.023 rad(약 32%)로 줄임을 입증.",
