@@ -5166,7 +5166,7 @@
     "title_en": "Electro-thermo-mechanical frequency-decoupling for multi-modal NVH suppression in high-torque EV motors",
     "title_ko": "고토크 EV 구동모터의 다중모드 NVH 억제를 위한 전기-열-기계 주파수 디커플링(ETMFD) 프레임워크",
     "journal": "Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering (2026-08-10 온라인 게재)",
-    "authors": "Xin Zeng, Julian Zhu, Yongyuan Wang, Huiling Jia, Dezhi Liang, Qi Yu (Wuhan Univ. · Wuhan Technology Tongyu New Energy Power)",
+    "authors": "Xin Zeng, Julian Zhu, Yongyuan Wang, Huiling Jia, Dezhi Liang, Qi Yu (Wuhan Vocational College of Software and Engineering · Wuhan Open Univ. · Wuhan Technology Tongyu New Energy Power)",
     "link": "https://doi.org/10.1177/09544070261474655",
     "doi": "10.1177/09544070261474655",
     "summary": "고토크 밀도(>200 N·m) EV 견인모터에서 전자기력 고조파와 구조 모드가 일치하며 발생하는 공진 NVH를 억제하기 위해 맥스웰 응력 텐서(0~10 kHz), 모달 변형률 에너지 매핑, 열전도 방정식을 결합한 3영역 주파수 디커플링(ETMFD) 프레임워크를 수립하고 70 kW PMSM 실측으로 1~2 kHz 대역 소음 6.3 dB(A) 저감을 실증함.",
